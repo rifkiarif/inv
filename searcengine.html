@@ -1,0 +1,813 @@
+<!doctype html>
+<html lang="id">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pembelajaran Browser dan Search Engine</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        * {
+            box-sizing: border-box;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .quiz-option {
+            transition: all 0.3s ease;
+        }
+
+        .quiz-option:hover {
+            transform: translateX(8px);
+        }
+
+        .quiz-option.correct {
+            animation: correctPulse 0.5s ease;
+        }
+
+        .quiz-option.incorrect {
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes correctPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .feature-card {
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .browser-demo {
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .address-bar {
+            background: #f3f4f6;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .search-demo {
+            transition: all 0.3s ease;
+        }
+
+        .search-demo:focus-within {
+            transform: scale(1.02);
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="w-full min-h-full">
+  <div class="w-full min-h-full" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+   <div class="w-full" style="max-width: 1200px; margin: 0 auto; padding: 48px 24px;"><!-- Header -->
+    <div class="text-center" style="margin-bottom: 48px;">
+     <h1 id="main-title" class="font-bold" style="color: white; margin-bottom: 16px;">Peramban dan Search Engine</h1>
+     <p id="subtitle" class="text-xl" style="color: rgba(255, 255, 255, 0.9);">Pembelajaran Interaktif Teknologi Internet</p>
+    </div><!-- Navigation Tabs -->
+    <div class="flex flex-wrap gap-4 justify-center" style="margin-bottom: 32px;"><button onclick="switchTab('browser')" id="tab-browser" class="tab-btn px-6 py-3 rounded-lg font-semibold transition-all"> 🌐 Browser </button> <button onclick="switchTab('search')" id="tab-search" class="tab-btn px-6 py-3 rounded-lg font-semibold transition-all"> 🔍 Search Engine </button> <button onclick="switchTab('email')" id="tab-email" class="tab-btn px-6 py-3 rounded-lg font-semibold transition-all"> 📧 Surel </button> <button onclick="switchTab('quiz')" id="tab-quiz" class="tab-btn px-6 py-3 rounded-lg font-semibold transition-all"> 📝 Kuis </button>
+    </div><!-- Browser Content -->
+    <div id="content-browser" class="tab-content active">
+     <div class="rounded-2xl shadow-2xl p-8" style="background: white;">
+      <h2 id="browser-title" class="text-3xl font-bold" style="margin-bottom: 24px;">Apa itu Browser?</h2>
+      <div style="background: #f9fafb; padding: 24px; border-radius: 12px; margin-bottom: 32px;">
+       <p class="text-lg leading-relaxed">Browser web (peramban) adalah perangkat lunak yang digunakan untuk mengakses informasi di internet. Browser mengambil konten dari server web dan menampilkannya di perangkat Anda.</p>
+      </div><!-- Browser Demo -->
+      <div class="browser-demo" style="margin-bottom: 32px;">
+       <div style="background: #374151; padding: 8px 16px; display: flex; gap: 8px; align-items: center;">
+        <div style="width: 12px; height: 12px; background: #ef4444; border-radius: 50%;"></div>
+        <div style="width: 12px; height: 12px; background: #fbbf24; border-radius: 50%;"></div>
+        <div style="width: 12px; height: 12px; background: #10b981; border-radius: 50%;"></div>
+       </div>
+       <div class="address-bar"><button class="px-3 py-1 rounded" style="background: #e5e7eb;">←</button> <button class="px-3 py-1 rounded" style="background: #e5e7eb;">→</button> <button class="px-3 py-1 rounded" style="background: #e5e7eb;">⟳</button>
+        <div style="flex: 1; background: white; padding: 8px 16px; border-radius: 20px; border: 1px solid #d1d5db;"><span style="color: #6b7280;">https://www.contoh-website.com</span>
+        </div><button class="px-3 py-1 rounded" style="background: #e5e7eb;">⭐</button>
+       </div>
+       <div style="padding: 32px; text-align: center; background: white;">
+        <p style="color: #6b7280;">Contoh tampilan halaman web</p>
+       </div>
+      </div><!-- Browser Features -->
+      <h3 class="text-2xl font-bold" style="margin-bottom: 24px;">Fitur-fitur Browser</h3>
+      <div class="grid gap-4" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); margin-bottom: 32px;">
+       <div class="feature-card rounded-xl p-6 shadow-lg" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+        <div class="text-4xl" style="margin-bottom: 12px;">
+         ←
+        </div>
+        <h4 class="text-xl font-bold" style="color: white; margin-bottom: 8px;">Back</h4>
+        <p style="color: rgba(255, 255, 255, 0.9);">Kembali ke halaman sebelumnya</p>
+       </div>
+       <div class="feature-card rounded-xl p-6 shadow-lg" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+        <div class="text-4xl" style="margin-bottom: 12px;">
+         →
+        </div>
+        <h4 class="text-xl font-bold" style="color: white; margin-bottom: 8px;">Forward</h4>
+        <p style="color: rgba(255, 255, 255, 0.9);">Maju ke halaman berikutnya</p>
+       </div>
+       <div class="feature-card rounded-xl p-6 shadow-lg" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+        <div class="text-4xl" style="margin-bottom: 12px;">
+         ⟳
+        </div>
+        <h4 class="text-xl font-bold" style="color: white; margin-bottom: 8px;">Refresh</h4>
+        <p style="color: rgba(255, 255, 255, 0.9);">Memuat ulang halaman terbaru</p>
+       </div>
+       <div class="feature-card rounded-xl p-6 shadow-lg" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+        <div class="text-4xl" style="margin-bottom: 12px;">
+         ⭐
+        </div>
+        <h4 class="text-xl font-bold" style="color: white; margin-bottom: 8px;">Bookmark</h4>
+        <p style="color: rgba(255, 255, 255, 0.9);">Menyimpan halaman favorit</p>
+       </div>
+      </div><!-- Popular Browsers -->
+      <h3 class="text-2xl font-bold" style="margin-bottom: 16px;">Browser Populer</h3>
+      <div style="background: #f9fafb; padding: 24px; border-radius: 12px;">
+       <div class="flex flex-wrap gap-4 justify-center">
+        <div class="text-center" style="padding: 16px;">
+         <div class="text-5xl" style="margin-bottom: 8px;">
+          🌐
+         </div>
+         <p class="font-semibold">Google Chrome</p>
+        </div>
+        <div class="text-center" style="padding: 16px;">
+         <div class="text-5xl" style="margin-bottom: 8px;">
+          🦊
+         </div>
+         <p class="font-semibold">Firefox</p>
+        </div>
+        <div class="text-center" style="padding: 16px;">
+         <div class="text-5xl" style="margin-bottom: 8px;">
+          🧭
+         </div>
+         <p class="font-semibold">Safari</p>
+        </div>
+        <div class="text-center" style="padding: 16px;">
+         <div class="text-5xl" style="margin-bottom: 8px;">
+          📘
+         </div>
+         <p class="font-semibold">Microsoft Edge</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div><!-- Search Engine Content -->
+    <div id="content-search" class="tab-content">
+     <div class="rounded-2xl shadow-2xl p-8" style="background: white;">
+      <h2 id="search-engine-title" class="text-3xl font-bold" style="margin-bottom: 24px;">Search Engine (Mesin Pencari)</h2>
+      <div style="background: #f9fafb; padding: 24px; border-radius: 12px; margin-bottom: 32px;">
+       <p class="text-lg leading-relaxed">Search Engine adalah situs web yang mengumpulkan dan mengelola informasi di internet sehingga membuat informasi bisa dicari dengan mudah dan cepat.</p>
+      </div><!-- Search Demo -->
+      <div class="search-demo rounded-xl shadow-lg" style="background: white; padding: 32px; margin-bottom: 32px; border: 2px solid #e5e7eb;">
+       <div class="text-center" style="margin-bottom: 24px;">
+        <div class="text-6xl" style="margin-bottom: 16px;">
+         🔍
+        </div>
+        <h3 class="text-2xl font-bold">Simulasi Pencarian</h3>
+       </div>
+       <div style="max-width: 600px; margin: 0 auto;"><input type="text" id="search-input" placeholder="Ketik kata kunci untuk mencari..." class="w-full px-6 py-4 text-lg rounded-full border-2 shadow-sm" style="border-color: #d1d5db;">
+        <div id="search-tips" style="margin-top: 16px; padding: 16px; background: #fef3c7; border-radius: 8px; display: none;">
+         <p class="font-semibold" style="margin-bottom: 8px;">💡 Tips Pencarian:</p>
+         <ul style="padding-left: 20px; list-style-type: disc;">
+          <li>Gunakan kata kunci spesifik</li>
+          <li>Gunakan tanda petik ("") untuk pencarian spesifik</li>
+          <li>Gunakan AND untuk mencari kedua kata</li>
+          <li>Gunakan OR untuk mencari salah satu kata</li>
+         </ul>
+        </div>
+       </div>
+      </div><!-- Statistics -->
+      <div style="background: #ede9fe; padding: 24px; border-radius: 12px; margin-bottom: 32px; border-left: 4px solid #7c3aed;">
+       <h3 class="text-xl font-bold" style="margin-bottom: 16px; color: #5b21b6;">📊 Statistik Penggunaan Search Engine (2020)</h3>
+       <p class="leading-relaxed" style="margin-bottom: 16px;">Menurut <strong>Oberlo.com</strong>, berikut adalah data penggunaan search engine di dunia:</p><!-- Google Bar -->
+       <div style="margin-bottom: 16px;">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 4px;"><span class="font-semibold">🔍 Google</span> <span class="font-bold" style="color: #7c3aed;">~80%</span>
+        </div>
+        <div style="background: #f3f4f6; border-radius: 8px; height: 24px; overflow: hidden;">
+         <div style="background: linear-gradient(90deg, #7c3aed, #a78bfa); width: 80%; height: 100%; border-radius: 8px; transition: width 1s ease;"></div>
+        </div>
+       </div><!-- Bing Bar -->
+       <div style="margin-bottom: 16px;">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 4px;"><span class="font-semibold">🅱️ Bing (Microsoft)</span> <span class="font-semibold" style="color: #7c3aed;">Peringkat #2</span>
+        </div>
+        <div style="background: #f3f4f6; border-radius: 8px; height: 20px; overflow: hidden;">
+         <div style="background: linear-gradient(90deg, #4facfe, #00f2fe); width: 8%; height: 100%; border-radius: 8px;"></div>
+        </div>
+       </div><!-- Other Search Engines -->
+       <div style="margin-top: 16px; padding: 12px; background: white; border-radius: 8px;">
+        <p class="font-semibold" style="margin-bottom: 8px;">Mesin Pencari Lainnya:</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;"><span style="padding: 4px 12px; background: #fef3c7; border-radius: 12px; font-size: 0.875rem;">🐼 Baidu</span> <span style="padding: 4px 12px; background: #fce7f3; border-radius: 12px; font-size: 0.875rem;">📧 Yahoo!</span> <span style="padding: 4px 12px; background: #ddd6fe; border-radius: 12px; font-size: 0.875rem;">🌍 Yandex</span>
+        </div>
+       </div>
+      </div><!-- Popular Search Engines -->
+      <h3 class="text-2xl font-bold" style="margin-bottom: 16px;">Mesin Pencari Populer</h3>
+      <div class="grid gap-4" style="grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); margin-bottom: 32px;">
+       <div class="rounded-xl p-6 shadow-lg" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+        <div class="text-4xl" style="margin-bottom: 12px;">
+         🔍
+        </div>
+        <h4 class="text-xl font-bold" style="color: white; margin-bottom: 8px;">Google</h4>
+        <p style="color: rgba(255, 255, 255, 0.9); font-size: 0.875rem;">Mesin pencari #1 di dunia dengan ~80% pengguna</p>
+       </div>
+       <div class="rounded-xl p-6 shadow-lg" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+        <div class="text-4xl" style="margin-bottom: 12px;">
+         🅱️
+        </div>
+        <h4 class="text-xl font-bold" style="color: white; margin-bottom: 8px;">Bing</h4>
+        <p style="color: rgba(255, 255, 255, 0.9); font-size: 0.875rem;">Mesin pencari milik Microsoft</p>
+       </div>
+       <div class="rounded-xl p-6 shadow-lg" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+        <div class="text-4xl" style="margin-bottom: 12px;">
+         🐼
+        </div>
+        <h4 class="text-xl font-bold" style="color: white; margin-bottom: 8px;">Baidu</h4>
+        <p style="color: rgba(255, 255, 255, 0.9); font-size: 0.875rem;">Mesin pencari populer di China</p>
+       </div>
+       <div class="rounded-xl p-6 shadow-lg" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+        <div class="text-4xl" style="margin-bottom: 12px;">
+         📧
+        </div>
+        <h4 class="text-xl font-bold" style="color: white; margin-bottom: 8px;">Yahoo!</h4>
+        <p style="color: rgba(255, 255, 255, 0.9); font-size: 0.875rem;">Salah satu mesin pencari tertua</p>
+       </div>
+       <div class="rounded-xl p-6 shadow-lg" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);">
+        <div class="text-4xl" style="margin-bottom: 12px;">
+         🌍
+        </div>
+        <h4 class="text-xl font-bold" style="color: white; margin-bottom: 8px;">Yandex</h4>
+        <p style="color: rgba(255, 255, 255, 0.9); font-size: 0.875rem;">Mesin pencari populer di Rusia</p>
+       </div>
+      </div><!-- Tips -->
+      <div style="background: #ecfdf5; padding: 24px; border-radius: 12px; border-left: 4px solid #10b981;">
+       <h3 class="text-xl font-bold" style="margin-bottom: 16px; color: #065f46;">⚠️ Pentingnya Pemilahan Informasi</h3>
+       <p class="leading-relaxed">Di era web 2.0, setiap pengguna bisa membuat konten sendiri. Oleh karena itu, penting untuk memilah informasi yang benar. Informasi yang valid biasanya berasal dari institusi resmi dengan situs web resmi.</p>
+      </div>
+     </div>
+    </div><!-- Email Content -->
+    <div id="content-email" class="tab-content">
+     <div class="rounded-2xl shadow-2xl p-8" style="background: white;">
+      <h2 id="email-title" class="text-3xl font-bold" style="margin-bottom: 24px;">Surel (Surat Elektronik)</h2>
+      <div style="background: #f9fafb; padding: 24px; border-radius: 12px; margin-bottom: 32px;">
+       <p class="text-lg leading-relaxed" style="margin-bottom: 16px;"><strong>Surel (Surat elektronik/Electronic mail)</strong> atau surat elektronis adalah cara dan alat untuk bertukar pesan (surat) dengan menggunakan alat elektronis.</p>
+       <p class="text-lg leading-relaxed">Surel sudah digunakan pada tahun 1960 dengan pengguna terbatas menggunakan satu komputer. Saat ini, surel dapat beroperasi pada jaringan komputer luas atau internet yang dapat menjangkau penggunanya di seluruh belahan dunia.</p>
+      </div><!-- Email Flow Diagram -->
+      <h3 class="text-2xl font-bold" style="margin-bottom: 16px;">📬 Cara Kerja Surel</h3>
+      <div style="background: linear-gradient(135deg, #e0e7ff 0%, #ddd6fe 100%); padding: 32px; border-radius: 12px; margin-bottom: 32px;"><!-- Step 1 -->
+       <div style="display: flex; align-items: center; gap: 24px; margin-bottom: 24px; flex-wrap: wrap;">
+        <div style="background: white; padding: 24px; border-radius: 12px; flex: 1; min-width: 250px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+         <div class="text-5xl" style="margin-bottom: 12px;">
+          👩‍💼
+         </div>
+         <h4 class="text-xl font-bold" style="margin-bottom: 8px; color: #5b21b6;">1. Dewi Mengirim Surel</h4>
+         <p style="color: #6b21a8; line-height: 1.6;">Dewi membuat surel dari <strong>dewi@gmail.com</strong> ke Budi dengan alamat <strong>budi@gmail.com</strong>. Ketika menekan tombol <strong>Send</strong>, surel dikirimkan ke mailbox Budi.</p>
+        </div>
+        <div class="text-4xl">
+         ➡️
+        </div>
+        <div style="background: white; padding: 24px; border-radius: 12px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+         <div class="text-5xl" style="margin-bottom: 8px;">
+          📬
+         </div>
+         <p class="font-bold" style="color: #5b21b6;">Mailbox Budi</p>
+        </div>
+       </div><!-- Step 2 -->
+       <div style="background: #fef3c7; padding: 20px; border-radius: 12px; margin-bottom: 24px; border-left: 4px solid #f59e0b;">
+        <h4 class="text-lg font-bold" style="margin-bottom: 8px; color: #78350f;">⚠️ 2. Syarat Surel Terkirim:</h4>
+        <ul style="padding-left: 20px; list-style-type: disc; color: #78350f; line-height: 1.8;">
+         <li>Surel tidak terlalu besar (ada batasan ukuran maksimum)</li>
+         <li>Mailbox penerima tidak penuh</li>
+         <li>Mailbox bisa memiliki notifikasi saat surel masuk</li>
+        </ul>
+       </div><!-- Step 3 -->
+       <div style="display: flex; align-items: center; gap: 24px; flex-wrap: wrap;">
+        <div style="background: white; padding: 24px; border-radius: 12px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+         <div class="text-5xl" style="margin-bottom: 8px;">
+          📬
+         </div>
+         <p class="font-bold" style="color: #5b21b6;">Mailbox Budi</p>
+        </div>
+        <div class="text-4xl">
+         ➡️
+        </div>
+        <div style="background: white; padding: 24px; border-radius: 12px; flex: 1; min-width: 250px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+         <div class="text-5xl" style="margin-bottom: 12px;">
+          👨‍💼
+         </div>
+         <h4 class="text-xl font-bold" style="margin-bottom: 8px; color: #5b21b6;">3. Budi Menerima</h4>
+         <p style="color: #6b21a8; line-height: 1.6;">Budi dapat membuka surel kapan saja, kemudian:</p>
+         <div style="margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap;"><span style="background: #ddd6fe; padding: 8px 12px; border-radius: 8px; font-size: 0.875rem; font-weight: 600;">↩️ Reply (Balas)</span> <span style="background: #ddd6fe; padding: 8px 12px; border-radius: 8px; font-size: 0.875rem; font-weight: 600;">➡️ Forward (Teruskan)</span>
+         </div>
+        </div>
+       </div>
+      </div><!-- Protocol Info -->
+      <div style="background: #dbeafe; padding: 24px; border-radius: 12px; margin-bottom: 32px; border-left: 4px solid #3b82f6;">
+       <h3 class="text-xl font-bold" style="margin-bottom: 12px; color: #1e40af;">🔧 Protokol Komunikasi Surel</h3>
+       <p style="color: #1e40af; margin-bottom: 16px;">Komunikasi dengan surel menggunakan protokol:</p>
+       <div class="grid gap-4" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+        <div style="background: white; padding: 16px; border-radius: 8px;">
+         <p class="font-bold text-lg" style="color: #1e40af; margin-bottom: 4px;">POP3</p>
+         <p style="font-size: 0.875rem; color: #3b82f6;">Post Office Protocol</p>
+        </div>
+        <div style="background: white; padding: 16px; border-radius: 8px;">
+         <p class="font-bold text-lg" style="color: #1e40af; margin-bottom: 4px;">IMAP</p>
+         <p style="font-size: 0.875rem; color: #3b82f6;">Internet Message Access Protocol</p>
+        </div>
+       </div>
+      </div><!-- Best Practices -->
+      <h3 class="text-2xl font-bold" style="margin-bottom: 16px;">✨ Praktik Baik Berkomunikasi dengan Surel</h3>
+      <div style="background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%); padding: 24px; border-radius: 12px; margin-bottom: 32px;">
+       <h4 class="text-xl font-bold" style="margin-bottom: 16px; color: #065f46;">📝 Etika Mengirim Surel</h4>
+       <div style="background: white; padding: 20px; border-radius: 8px; margin-bottom: 16px;">
+        <p style="color: #065f46; line-height: 1.8; margin-bottom: 12px;">Surel adalah sarana komunikasi yang saat ini banyak digunakan untuk menggantikan surat. Oleh karena itu, surel selayaknya ditulis dalam bahasa yang sesuai dengan penerima surel dan jenis surelnya.</p>
+       </div>
+       <div class="grid gap-4" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+        <div style="background: white; padding: 20px; border-radius: 8px;">
+         <div class="text-3xl" style="margin-bottom: 12px;">
+          ✅
+         </div>
+         <h5 class="font-bold" style="margin-bottom: 8px; color: #065f46;">Surel Formal</h5>
+         <ul style="padding-left: 20px; list-style-type: disc; color: #047857; font-size: 0.875rem; line-height: 1.6;">
+          <li>Gunakan bahasa yang formal</li>
+          <li>Untuk hubungan resmi (guru, kepala sekolah, dll)</li>
+          <li>Hindari banyak singkatan</li>
+          <li>Struktur seperti surat resmi</li>
+         </ul>
+        </div>
+        <div style="background: white; padding: 20px; border-radius: 8px;">
+         <div class="text-3xl" style="margin-bottom: 12px;">
+          ❌
+         </div>
+         <h5 class="font-bold" style="margin-bottom: 8px; color: #065f46;">Hindari</h5>
+         <ul style="padding-left: 20px; list-style-type: disc; color: #047857; font-size: 0.875rem; line-height: 1.6;">
+          <li>Terlalu banyak singkatan untuk surat resmi</li>
+          <li>Gaya bahasa SMS/chat untuk surat formal</li>
+          <li>Bahasa yang tidak sesuai konteks</li>
+          <li>Tidak memperhatikan penerima</li>
+         </ul>
+        </div>
+       </div>
+      </div><!-- Email Example -->
+      <h3 class="text-2xl font-bold" style="margin-bottom: 16px;">📨 Contoh Surel Formal</h3>
+      <div style="border: 2px solid #e5e7eb; border-radius: 12px; overflow: hidden; margin-bottom: 32px;">
+       <div style="background: #f3f4f6; padding: 12px 16px; border-bottom: 2px solid #e5e7eb;">
+        <div style="display: flex; gap: 12px; margin-bottom: 8px;"><span style="color: #6b7280; font-weight: 600;">Kepada:</span> <span>guru@sekolah.sch.id</span>
+        </div>
+        <div style="display: flex; gap: 12px;"><span style="color: #6b7280; font-weight: 600;">Subjek:</span> <span>Perihal Izin Tidak Masuk Sekolah</span>
+        </div>
+       </div>
+       <div style="padding: 24px; background: white;">
+        <p style="margin-bottom: 16px; line-height: 1.8;">Kepada Yth.<br>
+         Bapak/Ibu Guru Kelas 7A<br>
+         Di tempat</p>
+        <p style="margin-bottom: 16px; line-height: 1.8;">Dengan hormat,</p>
+        <p style="margin-bottom: 16px; line-height: 1.8;">Saya, Ahmad Fauzi, siswa kelas 7A, dengan ini mengajukan permohonan izin tidak dapat mengikuti pembelajaran pada hari Senin, 15 Januari 2024, dikarenakan sakit.</p>
+        <p style="margin-bottom: 16px; line-height: 1.8;">Demikian surat izin ini saya sampaikan. Atas perhatian Bapak/Ibu, saya ucapkan terima kasih.</p>
+        <p style="line-height: 1.8;">Hormat saya,<br>
+         Ahmad Fauzi</p>
+       </div>
+      </div><!-- Fun Fact -->
+      <div style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); padding: 24px; border-radius: 12px; border-left: 4px solid #f59e0b;">
+       <h3 class="text-xl font-bold" style="margin-bottom: 12px; color: #78350f;">💡 Tahukah Kamu?</h3>
+       <p style="color: #78350f; line-height: 1.8;">Surel berbeda dengan pesan pendek (SMS, chat)! Surel lebih cocok untuk komunikasi formal dan resmi, sedangkan SMS/chat lebih cocok untuk komunikasi santai dan cepat dengan teman atau keluarga.</p>
+      </div>
+     </div>
+    </div><!-- Quiz Content -->
+    <div id="content-quiz" class="tab-content">
+     <div class="rounded-2xl shadow-2xl p-8" style="background: white;">
+      <h2 id="quiz-title" class="text-3xl font-bold text-center" style="margin-bottom: 32px;">Uji Pemahaman</h2>
+      <div id="quiz-container"><!-- Question 1 -->
+       <div class="quiz-question" style="margin-bottom: 32px; padding: 24px; background: #f9fafb; border-radius: 12px;">
+        <p class="text-xl font-semibold" style="margin-bottom: 16px;">1. Apa fungsi utama browser?</p>
+        <div class="space-y-3"><button onclick="checkAnswer(1, 'a', false)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> A. Membuat website </button> <button onclick="checkAnswer(1, 'b', true)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> B. Mengakses informasi di internet </button> <button onclick="checkAnswer(1, 'c', false)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> C. Mengirim email </button> <button onclick="checkAnswer(1, 'd', false)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> D. Menyimpan file </button>
+        </div>
+        <div id="feedback-1" style="margin-top: 16px; display: none;"></div>
+       </div><!-- Question 2 -->
+       <div class="quiz-question" style="margin-bottom: 32px; padding: 24px; background: #f9fafb; border-radius: 12px;">
+        <p class="text-xl font-semibold" style="margin-bottom: 16px;">2. Tombol browser yang digunakan untuk kembali ke halaman sebelumnya adalah?</p>
+        <div class="space-y-3"><button onclick="checkAnswer(2, 'a', true)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> A. Back </button> <button onclick="checkAnswer(2, 'b', false)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> B. Forward </button> <button onclick="checkAnswer(2, 'c', false)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> C. Refresh </button> <button onclick="checkAnswer(2, 'd', false)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> D. Stop </button>
+        </div>
+        <div id="feedback-2" style="margin-top: 16px; display: none;"></div>
+       </div><!-- Question 3 -->
+       <div class="quiz-question" style="margin-bottom: 32px; padding: 24px; background: #f9fafb; border-radius: 12px;">
+        <p class="text-xl font-semibold" style="margin-bottom: 16px;">3. Apa fungsi bookmark pada browser?</p>
+        <div class="space-y-3"><button onclick="checkAnswer(3, 'a', false)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> A. Menghapus history </button> <button onclick="checkAnswer(3, 'b', true)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> B. Menyimpan halaman favorit </button> <button onclick="checkAnswer(3, 'c', false)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> C. Menutup tab </button> <button onclick="checkAnswer(3, 'd', false)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> D. Membuka jendela baru </button>
+        </div>
+        <div id="feedback-3" style="margin-top: 16px; display: none;"></div>
+       </div><!-- Question 4 -->
+       <div class="quiz-question" style="margin-bottom: 32px; padding: 24px; background: #f9fafb; border-radius: 12px;">
+        <p class="text-xl font-semibold" style="margin-bottom: 16px;">4. Apa perbedaan browser dan search engine?</p>
+        <div class="space-y-3"><button onclick="checkAnswer(4, 'a', false)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> A. Tidak ada perbedaan </button> <button onclick="checkAnswer(4, 'b', true)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> B. Browser untuk mengakses web, search engine untuk mencari informasi </button> <button onclick="checkAnswer(4, 'c', false)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> C. Browser lebih lambat dari search engine </button> <button onclick="checkAnswer(4, 'd', false)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> D. Search engine tidak memerlukan browser </button>
+        </div>
+        <div id="feedback-4" style="margin-top: 16px; display: none;"></div>
+       </div><!-- Question 5 -->
+       <div class="quiz-question" style="margin-bottom: 32px; padding: 24px; background: #f9fafb; border-radius: 12px;">
+        <p class="text-xl font-semibold" style="margin-bottom: 16px;">5. Mengapa penting memilah informasi di internet?</p>
+        <div class="space-y-3"><button onclick="checkAnswer(5, 'a', false)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> A. Agar internet lebih cepat </button> <button onclick="checkAnswer(5, 'b', false)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> B. Agar browser tidak error </button> <button onclick="checkAnswer(5, 'c', true)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> C. Karena banyak informasi yang tidak benar (hoax) </button> <button onclick="checkAnswer(5, 'd', false)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> D. Agar komputer tidak rusak </button>
+        </div>
+        <div id="feedback-5" style="margin-top: 16px; display: none;"></div>
+       </div><!-- Question 6 -->
+       <div class="quiz-question" style="margin-bottom: 32px; padding: 24px; background: #f9fafb; border-radius: 12px;">
+        <p class="text-xl font-semibold" style="margin-bottom: 16px;">6. Berapa persentase pengguna Google sebagai search engine pada tahun 2020?</p>
+        <div class="space-y-3"><button onclick="checkAnswer(6, 'a', false)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> A. Sekitar 50% </button> <button onclick="checkAnswer(6, 'b', false)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> B. Sekitar 60% </button> <button onclick="checkAnswer(6, 'c', true)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> C. Sekitar 80% </button> <button onclick="checkAnswer(6, 'd', false)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> D. Sekitar 95% </button>
+        </div>
+        <div id="feedback-6" style="margin-top: 16px; display: none;"></div>
+       </div><!-- Question 7 -->
+       <div class="quiz-question" style="margin-bottom: 32px; padding: 24px; background: #f9fafb; border-radius: 12px;">
+        <p class="text-xl font-semibold" style="margin-bottom: 16px;">7. Apa nama mesin pencari yang dimiliki oleh Microsoft?</p>
+        <div class="space-y-3"><button onclick="checkAnswer(7, 'a', false)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> A. Google </button> <button onclick="checkAnswer(7, 'b', true)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> B. Bing </button> <button onclick="checkAnswer(7, 'c', false)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> C. Yahoo! </button> <button onclick="checkAnswer(7, 'd', false)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> D. Baidu </button>
+        </div>
+        <div id="feedback-7" style="margin-top: 16px; display: none;"></div>
+       </div><!-- Question 8 -->
+       <div class="quiz-question" style="margin-bottom: 32px; padding: 24px; background: #f9fafb; border-radius: 12px;">
+        <p class="text-xl font-semibold" style="margin-bottom: 16px;">8. Apa fungsi operator "AND" dalam pencarian?</p>
+        <div class="space-y-3"><button onclick="checkAnswer(8, 'a', false)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> A. Menampilkan hasil dari salah satu kata kunci </button> <button onclick="checkAnswer(8, 'b', true)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> B. Menampilkan hasil dari kedua kata kunci </button> <button onclick="checkAnswer(8, 'c', false)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> C. Menghapus hasil pencarian </button> <button onclick="checkAnswer(8, 'd', false)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> D. Membuat pencarian lebih lambat </button>
+        </div>
+        <div id="feedback-8" style="margin-top: 16px; display: none;"></div>
+       </div><!-- Question 9 -->
+       <div class="quiz-question" style="margin-bottom: 32px; padding: 24px; background: #f9fafb; border-radius: 12px;">
+        <p class="text-xl font-semibold" style="margin-bottom: 16px;">9. Apa fungsi tanda petik (") dalam pencarian di search engine?</p>
+        <div class="space-y-3"><button onclick="checkAnswer(9, 'a', false)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> A. Menghapus hasil pencarian </button> <button onclick="checkAnswer(9, 'b', false)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> B. Memperlambat pencarian </button> <button onclick="checkAnswer(9, 'c', true)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> C. Membuat pencarian lebih spesifik </button> <button onclick="checkAnswer(9, 'd', false)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> D. Menampilkan semua hasil </button>
+        </div>
+        <div id="feedback-9" style="margin-top: 16px; display: none;"></div>
+       </div><!-- Question 10 -->
+       <div class="quiz-question" style="margin-bottom: 32px; padding: 24px; background: #f9fafb; border-radius: 12px;">
+        <p class="text-xl font-semibold" style="margin-bottom: 16px;">10. Mesin pencari mana yang populer di China?</p>
+        <div class="space-y-3"><button onclick="checkAnswer(10, 'a', false)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> A. Google </button> <button onclick="checkAnswer(10, 'b', true)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> B. Baidu </button> <button onclick="checkAnswer(10, 'c', false)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> C. Yandex </button> <button onclick="checkAnswer(10, 'd', false)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> D. Bing </button>
+        </div>
+        <div id="feedback-10" style="margin-top: 16px; display: none;"></div>
+       </div><!-- Question 11 -->
+       <div class="quiz-question" style="margin-bottom: 32px; padding: 24px; background: #f9fafb; border-radius: 12px;">
+        <p class="text-xl font-semibold" style="margin-bottom: 16px;">11. Apa kepanjangan dari Surel?</p>
+        <div class="space-y-3"><button onclick="checkAnswer(11, 'a', false)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> A. Surat Tempel </button> <button onclick="checkAnswer(11, 'b', true)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> B. Surat Elektronik </button> <button onclick="checkAnswer(11, 'c', false)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> C. Surat Telegram </button> <button onclick="checkAnswer(11, 'd', false)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> D. Surat Tercepat </button>
+        </div>
+        <div id="feedback-11" style="margin-top: 16px; display: none;"></div>
+       </div><!-- Question 12 -->
+       <div class="quiz-question" style="margin-bottom: 32px; padding: 24px; background: #f9fafb; border-radius: 12px;">
+        <p class="text-xl font-semibold" style="margin-bottom: 16px;">12. Kapan surel mulai digunakan?</p>
+        <div class="space-y-3"><button onclick="checkAnswer(12, 'a', false)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> A. Tahun 1950 </button> <button onclick="checkAnswer(12, 'b', true)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> B. Tahun 1960 </button> <button onclick="checkAnswer(12, 'c', false)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> C. Tahun 1980 </button> <button onclick="checkAnswer(12, 'd', false)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> D. Tahun 2000 </button>
+        </div>
+        <div id="feedback-12" style="margin-top: 16px; display: none;"></div>
+       </div><!-- Question 13 -->
+       <div class="quiz-question" style="margin-bottom: 32px; padding: 24px; background: #f9fafb; border-radius: 12px;">
+        <p class="text-xl font-semibold" style="margin-bottom: 16px;">13. Apa yang dimaksud dengan "Reply" dalam surel?</p>
+        <div class="space-y-3"><button onclick="checkAnswer(13, 'a', true)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> A. Membalas surel </button> <button onclick="checkAnswer(13, 'b', false)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> B. Menghapus surel </button> <button onclick="checkAnswer(13, 'c', false)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> C. Meneruskan surel </button> <button onclick="checkAnswer(13, 'd', false)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> D. Menyimpan surel </button>
+        </div>
+        <div id="feedback-13" style="margin-top: 16px; display: none;"></div>
+       </div><!-- Question 14 -->
+       <div class="quiz-question" style="margin-bottom: 32px; padding: 24px; background: #f9fafb; border-radius: 12px;">
+        <p class="text-xl font-semibold" style="margin-bottom: 16px;">14. Protokol apa yang digunakan untuk komunikasi surel?</p>
+        <div class="space-y-3"><button onclick="checkAnswer(14, 'a', false)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> A. HTTP dan HTTPS </button> <button onclick="checkAnswer(14, 'b', true)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> B. POP3 dan IMAP </button> <button onclick="checkAnswer(14, 'c', false)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> C. FTP dan SSH </button> <button onclick="checkAnswer(14, 'd', false)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> D. TCP dan UDP </button>
+        </div>
+        <div id="feedback-14" style="margin-top: 16px; display: none;"></div>
+       </div><!-- Question 15 -->
+       <div class="quiz-question" style="margin-bottom: 32px; padding: 24px; background: #f9fafb; border-radius: 12px;">
+        <p class="text-xl font-semibold" style="margin-bottom: 16px;">15. Bagaimana seharusnya bahasa yang digunakan dalam surel formal?</p>
+        <div class="space-y-3"><button onclick="checkAnswer(15, 'a', false)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> A. Banyak menggunakan singkatan </button> <button onclick="checkAnswer(15, 'b', false)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> B. Seperti SMS atau chat </button> <button onclick="checkAnswer(15, 'c', true)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> C. Menggunakan bahasa formal </button> <button onclick="checkAnswer(15, 'd', false)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> D. Bebas tanpa aturan </button>
+        </div>
+        <div id="feedback-15" style="margin-top: 16px; display: none;"></div>
+       </div><!-- Question 16 -->
+       <div class="quiz-question" style="margin-bottom: 32px; padding: 24px; background: #f9fafb; border-radius: 12px;">
+        <p class="text-xl font-semibold" style="margin-bottom: 16px;">16. Apa yang dimaksud dengan "Forward" dalam surel?</p>
+        <div class="space-y-3"><button onclick="checkAnswer(16, 'a', false)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> A. Membalas surel </button> <button onclick="checkAnswer(16, 'b', true)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> B. Meneruskan surel ke orang lain </button> <button onclick="checkAnswer(16, 'c', false)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> C. Menghapus surel </button> <button onclick="checkAnswer(16, 'd', false)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> D. Mengirim surel baru </button>
+        </div>
+        <div id="feedback-16" style="margin-top: 16px; display: none;"></div>
+       </div><!-- Question 17 -->
+       <div class="quiz-question" style="margin-bottom: 32px; padding: 24px; background: #f9fafb; border-radius: 12px;">
+        <p class="text-xl font-semibold" style="margin-bottom: 16px;">17. Apa yang perlu diperhatikan agar surel bisa terkirim?</p>
+        <div class="space-y-3"><button onclick="checkAnswer(17, 'a', false)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> A. Warna teks harus menarik </button> <button onclick="checkAnswer(17, 'b', true)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> B. Ukuran surel tidak terlalu besar dan mailbox tidak penuh </button> <button onclick="checkAnswer(17, 'c', false)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> C. Harus ada gambar </button> <button onclick="checkAnswer(17, 'd', false)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> D. Harus dikirim pada pagi hari </button>
+        </div>
+        <div id="feedback-17" style="margin-top: 16px; display: none;"></div>
+       </div><!-- Question 18 -->
+       <div class="quiz-question" style="padding: 24px; background: #f9fafb; border-radius: 12px;">
+        <p class="text-xl font-semibold" style="margin-bottom: 16px;">18. Apa perbedaan utama antara surel dan SMS/chat?</p>
+        <div class="space-y-3"><button onclick="checkAnswer(18, 'a', false)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> A. Tidak ada perbedaan </button> <button onclick="checkAnswer(18, 'b', false)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> B. SMS lebih formal dari surel </button> <button onclick="checkAnswer(18, 'c', true)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> C. Surel lebih cocok untuk komunikasi formal, SMS/chat untuk santai </button> <button onclick="checkAnswer(18, 'd', false)" class="quiz-option w-full text-left px-6 py-4 rounded-lg" style="background: white; border: 2px solid #e5e7eb;"> D. Surel tidak bisa mengirim teks panjang </button>
+        </div>
+        <div id="feedback-18" style="margin-top: 16px; display: none;"></div>
+       </div>
+      </div><!-- Score Display -->
+      <div id="score-display" style="margin-top: 32px; padding: 24px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 12px; text-align: center; display: none;">
+       <h3 class="text-2xl font-bold" style="color: white; margin-bottom: 16px;">Hasil Kuis</h3>
+       <p id="score-text" class="text-4xl font-bold" style="color: white;"></p><button onclick="resetQuiz()" class="px-8 py-3 rounded-lg font-semibold" style="background: white; color: #667eea; margin-top: 16px;"> Coba Lagi </button>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+        const defaultConfig = {
+            main_title: "Peramban | Search Engine | Surel",
+            subtitle: "Pembelajaran Teknologi Internet",
+            browser_title: "Apa itu Browser?",
+            search_engine_title: "Search Engine (Mesin Pencari)",
+            email_title: "Surel (Surat Elektronik)",
+            quiz_title: "Uji Pemahaman",
+            background_color: "#667eea",
+            surface_color: "#ffffff",
+            text_color: "#1f2937",
+            primary_action_color: "#667eea",
+            secondary_action_color: "#764ba2",
+            font_family: "system-ui, -apple-system, sans-serif",
+            font_size: 16
+        };
+
+        let currentTab = 'browser';
+        let quizAnswers = {};
+        let totalQuestions = 18;
+
+        async function onConfigChange(config) {
+            const customFont = config.font_family || defaultConfig.font_family;
+            const baseFontStack = 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+            const baseSize = config.font_size || defaultConfig.font_size;
+            
+            const backgroundColor = config.background_color || defaultConfig.background_color;
+            const surfaceColor = config.surface_color || defaultConfig.surface_color;
+            const textColor = config.text_color || defaultConfig.text_color;
+            const primaryActionColor = config.primary_action_color || defaultConfig.primary_action_color;
+            const secondaryActionColor = config.secondary_action_color || defaultConfig.secondary_action_color;
+
+            document.body.style.fontFamily = `${customFont}, ${baseFontStack}`;
+            document.body.style.fontSize = `${baseSize}px`;
+
+            document.querySelector('.w-full.min-h-full > div').style.background = `linear-gradient(135deg, ${backgroundColor} 0%, ${secondaryActionColor} 100%)`;
+
+            const contentDivs = document.querySelectorAll('.rounded-2xl.shadow-2xl');
+            contentDivs.forEach(div => {
+                div.style.background = surfaceColor;
+                div.style.color = textColor;
+            });
+
+            document.getElementById('main-title').textContent = config.main_title || defaultConfig.main_title;
+            document.getElementById('main-title').style.fontSize = `${baseSize * 2.5}px`;
+            document.getElementById('main-title').style.fontFamily = `${customFont}, ${baseFontStack}`;
+
+            document.getElementById('subtitle').textContent = config.subtitle || defaultConfig.subtitle;
+            document.getElementById('subtitle').style.fontSize = `${baseSize * 1.25}px`;
+            document.getElementById('subtitle').style.fontFamily = `${customFont}, ${baseFontStack}`;
+
+            document.getElementById('browser-title').textContent = config.browser_title || defaultConfig.browser_title;
+            document.getElementById('browser-title').style.fontSize = `${baseSize * 1.875}px`;
+            document.getElementById('browser-title').style.fontFamily = `${customFont}, ${baseFontStack}`;
+            document.getElementById('browser-title').style.color = textColor;
+
+            document.getElementById('search-engine-title').textContent = config.search_engine_title || defaultConfig.search_engine_title;
+            document.getElementById('search-engine-title').style.fontSize = `${baseSize * 1.875}px`;
+            document.getElementById('search-engine-title').style.fontFamily = `${customFont}, ${baseFontStack}`;
+            document.getElementById('search-engine-title').style.color = textColor;
+
+            document.getElementById('email-title').textContent = config.email_title || defaultConfig.email_title;
+            document.getElementById('email-title').style.fontSize = `${baseSize * 1.875}px`;
+            document.getElementById('email-title').style.fontFamily = `${customFont}, ${baseFontStack}`;
+            document.getElementById('email-title').style.color = textColor;
+
+            document.getElementById('quiz-title').textContent = config.quiz_title || defaultConfig.quiz_title;
+            document.getElementById('quiz-title').style.fontSize = `${baseSize * 1.875}px`;
+            document.getElementById('quiz-title').style.fontFamily = `${customFont}, ${baseFontStack}`;
+            document.getElementById('quiz-title').style.color = textColor;
+
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            tabButtons.forEach(btn => {
+                btn.style.fontFamily = `${customFont}, ${baseFontStack}`;
+                btn.style.fontSize = `${baseSize}px`;
+                if (btn.id === `tab-${currentTab}`) {
+                    btn.style.background = surfaceColor;
+                    btn.style.color = primaryActionColor;
+                } else {
+                    btn.style.background = 'rgba(255, 255, 255, 0.2)';
+                    btn.style.color = surfaceColor;
+                }
+            });
+
+            const allButtons = document.querySelectorAll('button:not(.tab-btn)');
+            allButtons.forEach(btn => {
+                btn.style.fontFamily = `${customFont}, ${baseFontStack}`;
+                btn.style.fontSize = `${baseSize * 0.875}px`;
+            });
+
+            const quizOptions = document.querySelectorAll('.quiz-option');
+            quizOptions.forEach(option => {
+                option.style.background = surfaceColor;
+                option.style.color = textColor;
+                option.style.fontSize = `${baseSize}px`;
+            });
+
+            const headings = document.querySelectorAll('h2, h3, h4');
+            headings.forEach(heading => {
+                heading.style.fontFamily = `${customFont}, ${baseFontStack}`;
+                heading.style.color = textColor;
+            });
+
+            const paragraphs = document.querySelectorAll('p, li');
+            paragraphs.forEach(p => {
+                p.style.fontFamily = `${customFont}, ${baseFontStack}`;
+                p.style.fontSize = `${baseSize}px`;
+            });
+        }
+
+        function switchTab(tab) {
+            currentTab = tab;
+            
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            document.getElementById(`content-${tab}`).classList.add('active');
+            
+            const config = window.elementSdk ? window.elementSdk.config : defaultConfig;
+            const surfaceColor = config.surface_color || defaultConfig.surface_color;
+            const primaryActionColor = config.primary_action_color || defaultConfig.primary_action_color;
+            
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                if (btn.id === `tab-${tab}`) {
+                    btn.style.background = surfaceColor;
+                    btn.style.color = primaryActionColor;
+                } else {
+                    btn.style.background = 'rgba(255, 255, 255, 0.2)';
+                    btn.style.color = surfaceColor;
+                }
+            });
+        }
+
+        function checkAnswer(questionNum, answer, isCorrect) {
+            if (quizAnswers[questionNum]) {
+                return;
+            }
+            
+            quizAnswers[questionNum] = isCorrect;
+            
+            const buttons = document.querySelectorAll(`#quiz-container .quiz-question:nth-child(${questionNum}) .quiz-option`);
+            buttons.forEach(btn => {
+                btn.disabled = true;
+                btn.style.cursor = 'not-allowed';
+                btn.style.opacity = '0.6';
+            });
+            
+            const clickedButton = event.target;
+            const feedbackDiv = document.getElementById(`feedback-${questionNum}`);
+            
+            if (isCorrect) {
+                clickedButton.classList.add('correct');
+                clickedButton.style.background = '#10b981';
+                clickedButton.style.color = 'white';
+                clickedButton.style.borderColor = '#10b981';
+                clickedButton.style.opacity = '1';
+                feedbackDiv.innerHTML = '<p style="color: #10b981; font-weight: 600;">✓ Benar! Jawaban Anda tepat.</p>';
+            } else {
+                clickedButton.classList.add('incorrect');
+                clickedButton.style.background = '#ef4444';
+                clickedButton.style.color = 'white';
+                clickedButton.style.borderColor = '#ef4444';
+                clickedButton.style.opacity = '1';
+                feedbackDiv.innerHTML = '<p style="color: #ef4444; font-weight: 600;">✗ Salah. Coba perhatikan materi lagi.</p>';
+            }
+            
+            feedbackDiv.style.display = 'block';
+            
+            if (Object.keys(quizAnswers).length === totalQuestions) {
+                setTimeout(showScore, 1000);
+            }
+        }
+
+        function showScore() {
+            const correctAnswers = Object.values(quizAnswers).filter(answer => answer === true).length;
+            const scorePercentage = (correctAnswers / totalQuestions) * 100;
+            
+            const scoreDisplay = document.getElementById('score-display');
+            const scoreText = document.getElementById('score-text');
+            
+            scoreText.textContent = `Skor: ${correctAnswers}/${totalQuestions} (${scorePercentage}%)`;
+            scoreDisplay.style.display = 'block';
+            
+            scoreDisplay.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function resetQuiz() {
+            quizAnswers = {};
+            
+            document.querySelectorAll('.quiz-option').forEach(btn => {
+                btn.disabled = false;
+                btn.style.cursor = 'pointer';
+                btn.style.opacity = '1';
+                btn.style.background = 'white';
+                btn.style.color = '#1f2937';
+                btn.style.borderColor = '#e5e7eb';
+                btn.classList.remove('correct', 'incorrect');
+            });
+            
+            document.querySelectorAll('[id^="feedback-"]').forEach(feedback => {
+                feedback.style.display = 'none';
+                feedback.innerHTML = '';
+            });
+            
+            document.getElementById('score-display').style.display = 'none';
+            
+            document.getElementById('quiz-container').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        document.getElementById('search-input').addEventListener('focus', function() {
+            document.getElementById('search-tips').style.display = 'block';
+        });
+
+        document.getElementById('search-input').addEventListener('blur', function() {
+            setTimeout(() => {
+                document.getElementById('search-tips').style.display = 'none';
+            }, 200);
+        });
+
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig: defaultConfig,
+                onConfigChange: onConfigChange,
+                mapToCapabilities: (config) => ({
+                    recolorables: [
+                        {
+                            get: () => config.background_color || defaultConfig.background_color,
+                            set: (value) => {
+                                config.background_color = value;
+                                window.elementSdk.setConfig({ background_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.surface_color || defaultConfig.surface_color,
+                            set: (value) => {
+                                config.surface_color = value;
+                                window.elementSdk.setConfig({ surface_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.text_color || defaultConfig.text_color,
+                            set: (value) => {
+                                config.text_color = value;
+                                window.elementSdk.setConfig({ text_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.primary_action_color || defaultConfig.primary_action_color,
+                            set: (value) => {
+                                config.primary_action_color = value;
+                                window.elementSdk.setConfig({ primary_action_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+                            set: (value) => {
+                                config.secondary_action_color = value;
+                                window.elementSdk.setConfig({ secondary_action_color: value });
+                            }
+                        }
+                    ],
+                    borderables: [],
+                    fontEditable: {
+                        get: () => config.font_family || defaultConfig.font_family,
+                        set: (value) => {
+                            config.font_family = value;
+                            window.elementSdk.setConfig({ font_family: value });
+                        }
+                    },
+                    fontSizeable: {
+                        get: () => config.font_size || defaultConfig.font_size,
+                        set: (value) => {
+                            config.font_size = value;
+                            window.elementSdk.setConfig({ font_size: value });
+                        }
+                    }
+                }),
+                mapToEditPanelValues: (config) => new Map([
+                    ["main_title", config.main_title || defaultConfig.main_title],
+                    ["subtitle", config.subtitle || defaultConfig.subtitle],
+                    ["browser_title", config.browser_title || defaultConfig.browser_title],
+                    ["search_engine_title", config.search_engine_title || defaultConfig.search_engine_title],
+                    ["email_title", config.email_title || defaultConfig.email_title],
+                    ["quiz_title", config.quiz_title || defaultConfig.quiz_title]
+                ])
+            });
+        }
+
+        onConfigChange(defaultConfig);
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a4d8079203cdf20',t:'MTc2NDIwMzI2OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
